@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# InvokeAI experiment (not part of the course)
+.invokeai-root/
+.invokeai-server/
+
+# Tooling
+.codacy/
+
+# OS
+.DS_Store
