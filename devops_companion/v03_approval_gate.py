@@ -6,9 +6,9 @@ def main() -> None:
  report = find_gaps()
  print("\n=== GAP REPORT ===")
  print(report)
- answer = input("\nApprove this plan to move on? (yes/no): ")
+ answer = input("\nApprove this plan to move on? (y/n): ")
  answer = answer.strip().lower()
- if answer == "yes":
+ if answer == "y":
     print("Approved. Nothing was changed in AWS.")
  else:
     print("Not approved. Stopping. Nothing was changed.")

@@ -24,9 +24,8 @@ broader LangChain ecosystem.
 from __future__ import annotations
 
 import os
+from importlib import import_module
 from typing import Any
-
-from langchain_aws import ChatBedrock
 
 # Cross-region inference profile (recommended)
 CLAUDE_SONNET_4_6_CRI = "us.anthropic.claude-opus-4-6-v1"
@@ -42,7 +41,7 @@ def get_chat_bedrock_model(
     max_tokens: int = 4096,
     streaming: bool = False,
     **kwargs: Any,
-) -> ChatBedrock:
+) -> Any:
     """
     Return a LangChain ChatBedrock model configured for Claude Sonnet 4.6.
 
@@ -75,7 +74,7 @@ def get_chat_bedrock_model(
 
     Returns
     -------
-    ChatBedrock
+    Any
         Configured LangChain ChatBedrock model instance.
 
     Example
@@ -87,7 +86,15 @@ def get_chat_bedrock_model(
     aws_region = region or os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION") or "us-east-1"
 
     # LangChain ChatBedrock configuration
-    return ChatBedrock(
+    try:
+        chat_bedrock = import_module("langchain_aws").ChatBedrock
+    except ImportError as exc:
+        raise ImportError(
+            "ChatBedrock requires the 'langchain-aws' package. "
+            "Install it with: pip install langchain-aws"
+        ) from exc
+
+    return chat_bedrock(
         model_id=model_id,
         region_name=aws_region,
         model_kwargs={

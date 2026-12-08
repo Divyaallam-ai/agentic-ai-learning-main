@@ -25,16 +25,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
-import importlib
-from langchain_core.runnables import Runnable
-
-try:
-    create_react_agent = importlib.import_module("langgraph.prebuilt").create_react_agent
-except (AttributeError, ModuleNotFoundError):
-    # Compatibility with LangGraph releases that expose the factory by submodule.
-    create_react_agent = importlib.import_module(
-        "langgraph.prebuilt.chat_agent_executor"
-    ).create_react_agent
+from langgraph.prebuilt import create_react_agent  # type: ignore[reportMissingImports]
 
 from module2.config.models import get_chat_bedrock_model
 from module2.prompts.system_prompts import SYSTEM_PROMPT
@@ -51,7 +42,7 @@ def create_agent(
     max_iterations: int = 15,
     region: str | None = None,
     streaming: bool = False,
-) -> Runnable:
+) -> Any:
     """
     Create a Module 2 Repository Analysis Agent using LangGraph.
 
@@ -94,7 +85,7 @@ def create_agent(
     
     if verbose:
         print(f"  [Module 2 Agent] Using LangGraph ReAct Agent")
-        print(f"  [Model] Claude opus 4.8 via Amazon Bedrock")
+        print(f"  [Model] Claude Sonnet 4.6 via Amazon Bedrock")
         print(f"  [Region] {aws_region}")
         print(f"  [Tools] {len(ALL_TOOLS)} repository analysis tools")
         print()
@@ -119,7 +110,7 @@ def create_graph_agent(
     *,
     verbose: bool = True,
     region: str | None = None,
-) -> Runnable:
+) -> Any:
     """
     Create a Module 2 Repository Analysis Agent using LangGraph state machine.
 
@@ -165,7 +156,7 @@ def create_graph_agent(
     
     if verbose:
         print(f"  [Module 2 Graph Agent] Using LangGraph state machine")
-        print(f"  [Model] ChatBedrock - Claude Opus 4.8")
+        print(f"  [Model] ChatBedrock - Claude Sonnet 4.6")
         print(f"  [Workflow] scan → detect → analyze → map → synthesize")
         print()
     
